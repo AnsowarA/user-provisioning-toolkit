@@ -1,0 +1,27 @@
+[project]
+name = "user-provisioning-toolkit"
+version = "0.1.0"
+description = "Onboard/offboard employee accounts in an LDAP directory, with an audit log."
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = ["ldap3>=2.9"]
+
+[project.scripts]
+provision = "provisioning.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["provisioning"]
+
+[tool.pytest.ini_options]
+addopts = "-v --tb=short"
+
+[tool.ruff.lint]
+ignore = ["EXE002"]
+
+[[tool.mypy.overrides]]
+module = "ldap3.*"
+ignore_missing_imports = true
